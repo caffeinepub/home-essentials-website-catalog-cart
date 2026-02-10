@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Create an OpalNest home-essentials website that lets customers browse products and click out via affiliate links to purchase on external retailers (no on-site payment processing required).",
+  "architectural_notes": [
+    "Deployment domain names must be 5–50 characters and contain only letters, numbers, and hyphens; user-selected domain/name: OpalNest.",
+    "Affiliate purchases should redirect to external retailer URLs (affiliate links) rather than processing payments on-site."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-coherent-warm-home-inspired-visual-theme-colors-typography-spacing-and-component-styling-and-apply-it-consistently-across-all-pages-avoid-blue-purple",
+      "title": "Create a coherent, warm, home-inspired visual theme (colors, typography, spacing, and component styling) and apply it consistently across all pages (avoid blue/purple).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-responsive-storefront-layout-with-top-navigation-logo-categories-cart-a-hero-section-and-featured-categories-collections-for-home-essentials",
+      "title": "Implement a responsive storefront layout with: top navigation (logo, categories, cart), a hero section, and featured categories/collections for home essentials.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-product-browsing-ux-a-product-grid-page-with-category-filtering-and-text-search-using-react-query-for-data-fetching",
+      "title": "Add product browsing UX: a product grid page with category filtering and text search, using React Query for data fetching.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-product-details-view-page-or-modal-that-shows-a-larger-image-description-price-and-quantity-selector-with-add-to-cart",
+      "title": "Add a product details view (page or modal) that shows a larger image, description, price, and quantity selector with Add to Cart.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-client-side-shopping-cart-stored-locally-in-the-browser-with-add-remove-update-quantity-subtotal-calculation-and-a-simple-checkout-form-no-payment-integration",
+      "title": "Implement a client-side shopping cart (stored locally in the browser) with add/remove/update quantity, subtotal calculation, and a simple checkout form (no payment integration).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-images-to-the-app-and-render-them-from-frontend-static-assets-do-not-serve-images-through-the-backend",
+      "title": "Add generated static images to the app and render them from frontend static assets (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-opalnest-as-the-project-domain-name-for-deployment-ensuring-it-meets-the-platform-domain-constraints-5-50-characters-only-letters-numbers-and-hyphens",
+      "title": "Use \"OpalNest\" as the project/domain name for deployment, ensuring it meets the platform domain constraints (5–50 characters; only letters, numbers, and hyphens).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-user-facing-storefront-branding-text-to-opalnest-wherever-the-app-name-is-displayed-e-g-navbar-brand-label-footer-copyright-line-and-html-document-title-keeping-all-user-facing-text-in-english",
+      "title": "Update user-facing storefront branding text to \"OpalNest\" wherever the app name is displayed (e.g., navbar brand label, footer copyright line, and HTML document title), keeping all user-facing text in English.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-catalog-types-and-product-views-to-display-an-external-buy-call-to-action-that-opens-the-product-s-affiliate-url-in-a-new-browser-tab-window-with-safe-link-attributes",
+      "title": "Update the frontend catalog types and product views to display an external 'Buy' call-to-action that opens the product’s affiliate URL in a new browser tab/window with safe link attributes.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refocus-cart-checkout-ux-to-an-affiliate-flow-no-on-site-purchasing-update-cart-and-checkout-screens-so-users-can-click-out-to-the-retailer-s-to-complete-purchases-rather-than-submitting-a-shipping-form",
+      "title": "Refocus cart/checkout UX to an affiliate flow (no on-site purchasing): update cart and checkout screens so users can click out to the retailer(s) to complete purchases rather than submitting a shipping form.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a website focused on home essentials.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Create a Motoko backend API to serve home essentials catalog data (seeded sample data) including categories and products, and provide queries for: list categories, list products (optionally filter by category/search), and get product by id.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add affiliate-link shopping flow: each product includes an external affiliate purchase URL and CTAs that route customers to the retailer instead of an on-site checkout.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Extend the catalog product model to include an external affiliate purchase URL for each product, and expose it via the existing Motoko query methods so the frontend can route customers to an external retailer to buy.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "OpalNest",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

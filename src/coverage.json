@@ -1,0 +1,74 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T06:23:54.770Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Extend the catalog product model to include an external affiliate purchase URL for each product, and expose it via the existing Motoko query methods so the frontend can route customers to an external retailer to buy.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Update the frontend catalog types and product views to display an external 'Buy' call-to-action that opens the product’s affiliate URL in a new browser tab/window with safe link attributes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/cart/cartTypes.ts",
+          "frontend/src/components/products/ProductCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductDetailsPage.tsx",
+          "frontend/src/cart/cartTypes.ts",
+          "frontend/src/components/products/ProductCard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Refocus cart/checkout UX to an affiliate flow (no on-site purchasing): update cart and checkout screens so users can click out to the retailer(s) to complete purchases rather than submitting a shipping form.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/CheckoutSuccessPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/pages/CheckoutSuccessPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/cart/cartTypes.ts",
+    "frontend/src/components/products/ProductCard.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/CheckoutSuccessPage.tsx",
+    "frontend/src/pages/ProductDetailsPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

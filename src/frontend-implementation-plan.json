@@ -1,0 +1,61 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Affiliate link outbound purchase flow",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Display a prominent external Buy CTA in product views using each product’s affiliate URL with safe link handling and clear fallback messaging.",
+      "acceptanceCriteria": [
+        "Frontend Product type includes the affiliate URL field returned by the backend and the app compiles without type errors.",
+        "Product details page shows a prominent button (e.g., \"Buy on Retailer\") that links to the product’s affiliate URL.",
+        "The external link opens in a new tab/window and uses rel=\"noopener noreferrer\".",
+        "If a product is missing an affiliate URL (empty/undefined), the UI disables or hides the buy button and shows a clear English message indicating the link is unavailable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Add an external affiliate purchase CTA (e.g., \"Buy on Retailer\") that opens product.affiliateUrl in a new tab with safe rel attributes; when affiliateUrl is empty/missing, hide/disable the CTA and show a clear English unavailability message. Use shadcn-ui Button styling for a prominent CTA (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/cart/cartTypes.ts",
+          "operation": "modify",
+          "description": "Extend CartItem to optionally store the product affiliateUrl so cart/checkout can render outbound retailer actions without introducing any on-site purchase flow."
+        },
+        {
+          "path": "frontend/src/components/products/ProductCard.tsx",
+          "operation": "modify",
+          "description": "When adding an item to the cart, include product.affiliateUrl in the cart item payload so later screens can provide retailer click-out actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Convert cart and checkout screens from on-site checkout to an affiliate review/click-out flow with no shipping form, no simulated processing, and clear external purchase messaging.",
+      "acceptanceCriteria": [
+        "Cart page primary CTA no longer says \"Proceed to Checkout\" for an on-site order; it leads to an affiliate checkout/review step or directly provides retailer outbound actions.",
+        "Checkout page no longer collects shipping information or simulates order processing; instead it presents a clear summary and provides outbound affiliate link actions for the items.",
+        "All user-facing text on the updated cart/checkout flow is in English and clearly indicates that purchases are completed on an external retailer site.",
+        "No payment processing or payment method collection is added."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Update cart copy and primary CTA to an affiliate flow (e.g., \"Review & Buy on Retailers\"), removing on-site checkout language (including shipping references) and ensuring all text clearly states purchases are completed on an external retailer site. Use shadcn-ui Button/Card components as needed (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "modify",
+          "description": "Remove the shipping information form and any simulated order processing; replace with an affiliate purchase review screen showing a clear summary and per-item outbound actions that open each item’s affiliateUrl in a new tab with rel=\"noopener noreferrer\". For items missing affiliateUrl, disable/hide the outbound action and show a clear English message. Provide an explicit non-payment action to clear the cart after the user completes purchases externally (no payment/shipping collection). Use shadcn-ui components for layout/CTAs (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutSuccessPage.tsx",
+          "operation": "modify",
+          "description": "Update messaging to remove any implication of an on-site completed order (e.g., avoid \"Order Confirmed\" / confirmation email language) so the UI remains consistent with an affiliate click-out only flow. Use existing shadcn-ui components for presentation (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        /* Warm neutral palette - creams, sand, sage */
+        --background: 0.98 0.01 85;
+        --foreground: 0.25 0.015 60;
+        --card: 1 0.005 85;
+        --card-foreground: 0.25 0.015 60;
+        --popover: 1 0.005 85;
+        --popover-foreground: 0.25 0.015 60;
+        /* Warm terracotta/clay primary */
+        --primary: 0.55 0.12 35;
+        --primary-foreground: 0.98 0.01 85;
+        /* Soft sage secondary */
+        --secondary: 0.88 0.04 140;
+        --secondary-foreground: 0.25 0.015 60;
+        --muted: 0.94 0.01 85;
+        --muted-foreground: 0.50 0.01 60;
+        /* Warm olive accent */
+        --accent: 0.65 0.08 110;
+        --accent-foreground: 0.98 0.01 85;
+        --destructive: 0.55 0.20 25;
+        --destructive-foreground: 0.98 0.01 85;
+        --border: 0.90 0.01 85;
+        --input: 0.90 0.01 85;
+        --ring: 0.55 0.12 35;
+        --chart-1: 0.55 0.12 35;
+        --chart-2: 0.65 0.08 110;
+        --chart-3: 0.70 0.10 180;
+        --chart-4: 0.60 0.08 50;
+        --chart-5: 0.75 0.06 200;
+    }
+
+    .dark {
+        --background: 0.18 0.015 60;
+        --foreground: 0.95 0.01 85;
+        --card: 0.22 0.015 60;
+        --card-foreground: 0.95 0.01 85;
+        --popover: 0.20 0.015 60;
+        --popover-foreground: 0.95 0.01 85;
+        --primary: 0.70 0.10 35;
+        --primary-foreground: 0.18 0.015 60;
+        --secondary: 0.30 0.02 140;
+        --secondary-foreground: 0.95 0.01 85;
+        --muted: 0.28 0.015 60;
+        --muted-foreground: 0.65 0.01 85;
+        --accent: 0.45 0.06 110;
+        --accent-foreground: 0.95 0.01 85;
+        --destructive: 0.60 0.18 25;
+        --destructive-foreground: 0.95 0.01 85;
+        --border: 0.30 0.015 60;
+        --input: 0.30 0.015 60;
+        --ring: 0.70 0.10 35;
+        --chart-1: 0.70 0.10 35;
+        --chart-2: 0.65 0.08 110;
+        --chart-3: 0.70 0.10 180;
+        --chart-4: 0.60 0.08 50;
+        --chart-5: 0.75 0.06 200;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+}
+
